@@ -1,4 +1,3 @@
-# Building
 Make sure that you have the supported compilers:
 - MSVC
 - g++
