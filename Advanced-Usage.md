@@ -1,4 +1,3 @@
-# Advanced Usage
 Although you can use just the `stacktrace::dump_stacktrace` to print out the stacktrace, you can also use some of the more "complex" features.
 ## Exceptions
 Use/extend the `stack_aware_exception` class
