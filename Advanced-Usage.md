@@ -49,7 +49,7 @@ All you need to do is to implement a printer function (that takes a `stacktrace:
 int main()
 {
   // make use of the short type for a print function (optional, you can just stick the lambda in the call)
-  stacktrace::stack_printer printer = [](const entry& e, std::ostream& os) 
+  stacktrace::stack_printer printer = [](const stacktrace::entry& e, std::ostream& os) 
   { 
     os << "AT: [" << e.address << "] " << e.file << ':' << e.line << " (" << e.function << ')';
   };
