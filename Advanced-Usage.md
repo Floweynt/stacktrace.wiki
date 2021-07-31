@@ -16,7 +16,7 @@ int main()
   {
     some_buggy_function();
   }
-  catch(stack_aware_exception& e)
+  catch(stacktrace::stack_aware_exception& e)
   {
     // use stream manipulators to set how to print exception
     // stacktrace::shortexcept: prints e.what()
