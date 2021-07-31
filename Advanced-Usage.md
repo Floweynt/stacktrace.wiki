@@ -27,6 +27,20 @@ int main()
   }
 }
 ```
+This example will output:
+```
+MESSAGE: something is wrong!
+AT FUNC: void some_buggy_function()
+AT FILE: /home/runner/work/stacktrace/stacktrace/examples/main.cpp:67 (some_buggy_function)
+
+STACKTRACE:
+AT: [000055fca4f1d530] /home/runner/work/stacktrace/stacktrace/examples/../include/detail/stacktrace_execinfo_impl.h:11 (stacktrace::stacktrace(unsigned long))
+AT: [000055fca4f21aef] /home/runner/work/stacktrace/stacktrace/source/stacktrace.cpp:42 (stacktrace::stack_aware_exception::stack_aware_exception(char const*, int, char const*, char const*, char const*))
+AT: [000055fca4f1cb3a] /home/runner/work/stacktrace/stacktrace/examples/main.cpp:67 (some_buggy_function())
+AT: [000055fca4f1cd2f] /home/runner/work/stacktrace/stacktrace/examples/main.cpp:119 (main)
+AT: [00007fb9cb8780b3] UNK:0 (UNK)
+AT: [000055fca4f1c90e] UNK:0 (_start)
+```
 ## Custom printing
 All you need to do is to implement a printer function (that takes a `stacktrace::entry` and a `std::ostream`). Be sure to not add a newline when printing, as that is already done for you.
 ```c++
@@ -43,6 +57,20 @@ int main()
   stacktrace::dump_stacktrace(10, printer, std::cout);
 }
 ```
+This example will print:
+```
+MESSAGE: something is wrong!
+AT FUNC: void some_buggy_function()
+AT FILE: /home/runner/work/stacktrace/stacktrace/examples/main.cpp:67 (some_buggy_function)
+
+STACKTRACE:
+AT: [00005606b07fe50c] /home/runner/work/stacktrace/stacktrace/examples/../include/detail/stacktrace_execinfo_impl.h:11 (stacktrace::stacktrace(unsigned long))
+AT: [00005606b0802acb] /home/runner/work/stacktrace/stacktrace/source/stacktrace.cpp:42 (stacktrace::stack_aware_exception::stack_aware_exception(char const*, int, char const*, char const*, char const*))
+AT: [00005606b07fdb3a] /home/runner/work/stacktrace/stacktrace/examples/main.cpp:67 (some_buggy_function())
+AT: [00005606b07fdd0b] /home/runner/work/stacktrace/stacktrace/examples/main.cpp:119 (main)
+AT: [00007f155bda50b3] UNK:0 (UNK)
+AT: [00005606b07fd90e] UNK:0 (_start)
+```
 ## Finer control
 You can also get finer control over what happens to the stacktrace
 ```c++
@@ -55,3 +83,4 @@ int main()
                                                                             // dont call this if you are in release and have no symbols
   stacktrace::dump_stacktrace(symbols, std::cout); // dump_stacktrace works with a pre-existing symbol stacktrace
 }
+```
