@@ -1,9 +1,15 @@
+# Dependancies
 Make sure that you have the supported compilers:
 - MSVC
 - g++
-
+- clang
+## Windows
+No deps needed
+## Linux/MacOS
+You need either [libbacktrace](https://github.com/ianlancetaylor/libbacktrace) or libbfd
+# Building
 ## Linux
-Make sure you have `cmake`, `make`, and `g++` installed, then run
+Make sure you have `cmake` and `make` installed, then run
 ```bash
 mkdir build
 cd build
