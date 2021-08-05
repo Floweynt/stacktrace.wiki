@@ -6,14 +6,14 @@ Make sure that you have the supported compilers:
 ## Windows
 No deps needed
 ## Linux/MacOS
-You need either [libbacktrace](https://github.com/ianlancetaylor/libbacktrace) or libbfd
+You need either [libbacktrace](https://github.com/ianlancetaylor/libbacktrace) or libbfd. Depending on which you use, you'll need to add the flags `-DUSE_LIBBDF_DECODE=ON` or `-DUSE_BACKTRACE_DECODE=ON`
 # Building
 ## Linux
 Make sure you have `cmake` and `make` installed, then run
 ```bash
 mkdir build
 cd build
-cmake ..
+cmake .. [FLAGS]
 sudo make install
 ```
 ## Windows
