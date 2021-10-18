@@ -3,6 +3,19 @@ Make sure that you have the supported compilers:
 - MSVC
 - g++
 - clang
+## Compatibility
+### Stacktrace
+| OS      | WinApi | `execinfo.h` | libbacktrace | libunwind |
+| ------- | ------ | ------------ | ------------ | --------- |
+| Windows | ✔️    | ❌           | ✔️          | ❔         |
+| Linux   | ❌    | ✔️           | ✔️          | ✔️        |
+| MacOS   | ❌    | ✔️           | ✔️          | ✔️        |
+### Symbols
+| OS      | No-op | WinApi | libbfd | libbacktrace | 
+| ------- | ----- |------ | ------ | ------------ |
+| Windows | ✔️    | ✔️   | ❌     | ✔️          |
+| Linux   | ✔️    | ❌   | ✔️     | ✔️          |
+| MacOS   | ✔️    | ❌   | ✔️     | ✔️          |
 ## Windows
 No deps needed
 ## Linux/MacOS
