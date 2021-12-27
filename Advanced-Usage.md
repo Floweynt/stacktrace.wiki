@@ -3,6 +3,7 @@ Although you can use just the `stacktrace::dump_stacktrace` to print out the sta
 Use/extend the `stacktrace_exception` class
 ```cpp
 #include "stacktrace.h"
+#include "stacktrace_exception.h"
 
 void some_buggy_function()
 {
