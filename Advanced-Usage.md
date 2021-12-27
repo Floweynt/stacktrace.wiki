@@ -1,13 +1,12 @@
 Although you can use just the `stacktrace::dump_stacktrace` to print out the stacktrace, you can also use some of the more "complex" features.
 ## Exceptions
-Use/extend the `stack_aware_exception` class
+Use/extend the `stacktrace_exception` class
 ```cpp
 #include "stacktrace.h"
 
 void some_buggy_function()
 {
-  // use the throw_dbg macro to make throwing easier
-  throw_dbg(stacktrace::stack_aware_exception, "something is wrong!");
+  throw stacktrace::stacktrace_exception("something is wrong!");
 }
 
 int main()
@@ -16,12 +15,12 @@ int main()
   {
     some_buggy_function();
   }
-  catch(stacktrace::stack_aware_exception& e)
+  catch(stacktrace::stacktrace_exception& e)
   {
     // use stream manipulators to set how to print exception
     // stacktrace::shortexcept: prints e.what()
-    // stacktrace::longexcept: prints e.what(), and where it was thrown
-    // stacktrace::stacktrace: prints e.what(), where it was thrown, and a stacktrace
+    // stacktrace::longexcept: prints e.what()
+    // stacktrace::stacktrace: prints e.what() and a stacktrace
     // some stacktrace elements from the constructor + stacktrace-generating functions will be printed
     std::cout << stacktrace::stacktrace << e;
   }
@@ -29,11 +28,8 @@ int main()
 ```
 This example will output:
 ```
-MESSAGE: something is wrong!
-AT FUNC: void some_buggy_function()
-AT FILE: /home/runner/work/stacktrace/stacktrace/examples/main.cpp:67 (some_buggy_function)
-
-STACKTRACE:
+what: something is wrong!
+stacktrace:
 AT: [000055fca4f1d530] /home/runner/work/stacktrace/stacktrace/examples/../include/detail/stacktrace_execinfo_impl.h:11 (stacktrace::stacktrace(unsigned long))
 AT: [000055fca4f21aef] /home/runner/work/stacktrace/stacktrace/source/stacktrace.cpp:42 (stacktrace::stack_aware_exception::stack_aware_exception(char const*, int, char const*, char const*, char const*))
 AT: [000055fca4f1cb3a] /home/runner/work/stacktrace/stacktrace/examples/main.cpp:67 (some_buggy_function())
