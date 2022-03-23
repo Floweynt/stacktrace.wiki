@@ -76,7 +76,7 @@ You can also get finer control over what happens to the stacktrace
 int main()
 {
   stacktrace::pointer_stacktrace pointers = stacktrace::stacktrace(10); // capture the raw addresses of the stacktrace
-  stacktrace::symbol_stacktrace symbols = stacktrace::get_traced(pointers); // use symbols to make the stacktrace more readable
+  stacktrace::symbol_stacktrace symbols = stacktrace::get_symbols(pointers); // use symbols to make the stacktrace more readable
                                                                             // dont call this if you are in release and have no symbols
   stacktrace::dump_stacktrace(symbols, std::cout); // dump_stacktrace works with a pre-existing symbol stacktrace
 }
