@@ -81,3 +81,20 @@ int main()
   stacktrace::dump_stacktrace(symbols, std::cout); // dump_stacktrace works with a pre-existing symbol stacktrace
 }
 ```
+## Signal-safe stacktrace
+This allows for stacktrace dumps in a signal handler.
+```c++
+#include <stacktrace.h>
+#include <csignal>
+
+int main()
+{
+    std::cout << "Waiting for signal...\n";
+    signal(SIGINT, +[](int) {
+        stacktrace::signal_safe_stacktrace([](uintptr_t ptr) {
+            std::cout << ptr << '\n'; // cout is NOT signal safe. It is only used as a "proof of concept"
+        });       
+    });
+    while(1){}
+}
+```
