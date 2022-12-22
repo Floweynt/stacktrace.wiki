@@ -21,21 +21,10 @@ No deps needed
 ## Linux/MacOS
 You need either [libbacktrace](https://github.com/ianlancetaylor/libbacktrace) or libbfd. Depending on which you use, you'll need to add the flags `-DUSE_LIBBDF_DECODE=ON` or `-DUSE_BACKTRACE_DECODE=ON`
 # Building
-## Linux
-Make sure you have `cmake` and `make` installed, then run
-```bash
-mkdir build
-cd build
-cmake .. [FLAGS]
-sudo make install
-```
-## Windows
-
-
-# Usage
-To use this after you installed it, add
+Clone the project as a sub(directory|module), and add 
 ```cmake
-find_package(stacktrace CONFIG REQUIRED)
-target_link_libraries(yourapp stacktrace)
+add_subdirectory(stacktrace)
+target_include_directories(<project> PUBLIC "${PROJECT_SOURCE_DIR}/stacktrace/include")
+add_dependencies(<project> stacktrace)
+target_link_libraries(<project> PRIVATE stacktrace)
 ```
-to your cmake file to be able to use `#include <stacktrace.h>`
