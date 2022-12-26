@@ -47,8 +47,8 @@ Function passed to the [`stacktrace::dump_stacktrace`](https://github.com/Flowey
 ```cpp
 class stack_aware_exception : std::runtime_error
 ```
-Exception that has stacktraces. 
-**Nodes**: [usage](https://github.com/FloweyTheFlower420/stacktrace/wiki/Advanced-Usage#exceptions)
+Exception that has stacktraces.  
+**Notes**: [usage](https://github.com/FloweyTheFlower420/stacktrace/wiki/Advanced-Usage#exceptions)
 ### Member functions
 ### `get_*`
 ```cpp
