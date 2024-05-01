@@ -1,4 +1,4 @@
-Although you can use just the `stacktrace::dump_stacktrace` to print out the stacktrace, you can also use some of the more "complex" features.
+Although `stacktrace::dump_stacktrace` is typically sufficient for most applications, you can also use some of the more "complex" features.
 ## Exceptions
 Use/extend the `stacktrace_exception` class
 ```cpp
